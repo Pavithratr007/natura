@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NATURA — Empty, Error, Toast &amp; Confirmation States</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#315B43',
+        'on-primary': '#FFFFFF',
+        'deep-green': '#244333',
+        'on-deep-green': '#FFFFFF',
+        'sage-green': '#A8B99E',
+        'on-sage-green': '#1B1C19',
+        'soft-mint': '#E7EFE5',
+        'on-soft-mint': '#244333',
+        'surface': '#FAF9F3',
+        'on-surface': '#292F2A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#292F2A',
+        'surface-subtle': '#F2F1EB',
+        'on-surface-subtle': '#414943',
+        'on-surface-muted': '#59605A',
+        'outline': '#C5D1BE',
+        'outline-strong': '#A8B99E',
+        'muted-gold': '#C9A24B',
+        'on-muted-gold': '#1B1C19',
+        'muted-gold-bg': '#F9F3E3',
+        'on-muted-gold-bg': '#5E4611',
+        'terracotta': '#C0563A',
+        'on-terracotta': '#FFFFFF',
+        'terracotta-bg': '#FBECE8',
+        'on-terracotta-bg': '#7A2B17',
+        'soft-teal': '#5B9A8B',
+        'on-soft-teal': '#1B1C19',
+        'soft-teal-bg': '#E6F2EF',
+        'on-soft-teal-bg': '#1D4D42',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'metric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'metric-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&amp;family=Fraunces:opsz,wght@9..144,300..500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased p-xl">
+  <div class="max-w-5xl mx-auto space-y-xl">
+    <header class="space-y-xs">
+      <div class="flex items-center gap-sm">
+        <h1 class="font-headline text-headline-lg text-on-surface">NATURA — System &amp; Feedback States</h1>
+        <span class="px-sm py-xs rounded-full bg-soft-teal-bg text-on-soft-teal-bg font-label text-label-md">Demo data</span>
+      </div>
+      <p class="font-body text-body-md text-on-surface-muted">Empty states with botanical line-art, confirmation dialogs, inline validation errors, success toasts, and loading skeletons.</p>
+    </header>
+
+    <!-- Success Toast -->
+    <section class="space-y-sm">
+      <h2 class="font-title text-title-md text-on-surface">Success Toast</h2>
+      <div role="status" class="max-w-md bg-deep-green text-on-deep-green rounded-lg px-lg py-md flex items-center justify-between gap-md shadow-sm">
+        <div class="flex items-center gap-sm">
+          <i data-lucide="check-circle-2" class="w-5 h-5 text-soft-mint shrink-0 stroke-[1.75]"></i>
+          <span class="font-label text-label-lg">Savings entry of ₹1,500 saved for Lakshmi Devi.</span>
+        </div>
+        <button type="button" aria-label="Dismiss toast" class="w-[44px] h-[44px] inline-flex items-center justify-center rounded-md text-sage-green hover:text-on-deep-green">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg items-start">
+      <!-- Empty State with Botanical Line-Art -->
+      <section class="bg-surface-card border border-outline rounded-xl p-xl text-center space-y-md">
+        <svg viewBox="0 0 120 100" class="w-24 h-20 mx-auto text-sage-green" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M60 88V36"></path>
+          <path d="M60 68C42 64 28 50 24 32C40 34 54 46 60 62" fill="#E7EFE5"></path>
+          <path d="M60 54C78 50 92 38 96 20C80 22 66 34 60 48" fill="#E7EFE5"></path>
+        </svg>
+        <div class="space-y-xs">
+          <h2 class="font-headline text-headline-md text-on-surface">No overdue loans</h2>
+          <p class="font-body text-body-md text-on-surface-muted max-w-sm mx-auto">All active group loans are on schedule for December 2026.</p>
+        </div>
+        <button type="button" class="inline-flex items-center gap-xs min-h-[44px] px-lg rounded-md bg-primary text-on-primary font-label text-label-lg">
+          <i data-lucide="plus" class="w-4 h-4"></i><span>Record New Repayment</span>
+        </button>
+      </section>
+
+      <!-- Delete Confirmation Dialog -->
+      <section role="dialog" aria-labelledby="del-title" class="bg-surface-card border border-outline-strong rounded-xl p-xl space-y-md">
+        <div class="flex items-start gap-md">
+          <span class="w-10 h-10 rounded-full bg-terracotta-bg text-on-terracotta-bg flex items-center justify-center shrink-0">
+            <i data-lucide="trash-2" class="w-5 h-5 stroke-[1.5]"></i>
+          </span>
+          <div class="space-y-xs">
+            <h2 id="del-title" class="font-title text-title-lg text-on-surface">Delete Document?</h2>
+            <p class="font-body text-body-md text-on-surface-muted">Are you sure you want to remove <strong>Annual_Audit_FY2025_26.xlsx</strong>? This action cannot be undone.</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-sm pt-sm">
+          <button type="button" class="min-h-[44px] px-lg rounded-md border border-outline bg-surface-card text-on-surface font-label text-label-lg">Cancel</button>
+          <button type="button" class="min-h-[44px] px-lg rounded-md bg-terracotta text-on-terracotta font-label text-label-lg">Delete File</button>
+        </div>
+      </section>
+
+      <!-- Inline Form Validation Error -->
+      <section class="bg-surface-card border border-outline rounded-xl p-xl space-y-md">
+        <h2 class="font-title text-title-lg text-on-surface">Inline Validation Error</h2>
+        <div class="space-y-xs">
+          <label for="err-amt" class="font-label text-label-lg text-on-surface block">Deposit Amount (₹)</label>
+          <input id="err-amt" type="number" value="0" aria-invalid="true" aria-describedby="err-msg" class="w-full min-h-[44px] px-md rounded-md border-2 border-terracotta bg-terracotta-bg/30 text-body-md text-on-surface tabular-nums">
+          <p id="err-msg" class="font-label text-label-md text-on-terracotta-bg flex items-center gap-xs">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+            <span>Amount must be greater than ₹0 to record a savings deposit.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- Loading Skeleton -->
+      <section aria-busy="true" aria-label="Loading ledger entries" class="bg-surface-card border border-outline rounded-xl p-xl space-y-md">
+        <h2 class="font-title text-title-lg text-on-surface">Loading Skeleton</h2>
+        <div class="space-y-md">
+          <div class="flex items-center justify-between gap-md">
+            <div class="space-y-xs flex-1">
+              <div class="h-4 w-40 rounded-sm bg-surface-subtle"></div>
+              <div class="h-3 w-28 rounded-sm bg-surface-subtle"></div>
+            </div>
+            <div class="h-5 w-20 rounded-sm bg-soft-mint"></div>
+          </div>
+          <div class="flex items-center justify-between gap-md">
+            <div class="space-y-xs flex-1">
+              <div class="h-4 w-48 rounded-sm bg-surface-subtle"></div>
+              <div class="h-3 w-32 rounded-sm bg-surface-subtle"></div>
+            </div>
+            <div class="h-5 w-20 rounded-sm bg-soft-mint"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NATURA — Mobile Savings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#315B43',
+        'on-primary': '#FFFFFF',
+        'deep-green': '#244333',
+        'on-deep-green': '#FFFFFF',
+        'sage-green': '#A8B99E',
+        'on-sage-green': '#1B1C19',
+        'soft-mint': '#E7EFE5',
+        'on-soft-mint': '#244333',
+        'surface': '#FAF9F3',
+        'on-surface': '#292F2A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#292F2A',
+        'surface-subtle': '#F2F1EB',
+        'on-surface-subtle': '#414943',
+        'on-surface-muted': '#59605A',
+        'outline': '#C5D1BE',
+        'outline-strong': '#A8B99E',
+        'muted-gold': '#C9A24B',
+        'on-muted-gold': '#1B1C19',
+        'muted-gold-bg': '#F9F3E3',
+        'on-muted-gold-bg': '#5E4611',
+        'terracotta': '#C0563A',
+        'on-terracotta': '#FFFFFF',
+        'terracotta-bg': '#FBECE8',
+        'on-terracotta-bg': '#7A2B17',
+        'soft-teal': '#5B9A8B',
+        'on-soft-teal': '#1B1C19',
+        'soft-teal-bg': '#E6F2EF',
+        'on-soft-teal-bg': '#1D4D42',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'metric': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'metric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'metric-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&amp;family=Fraunces:opsz,wght@9..144,300..500&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-[390px] mx-auto bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="bg-deep-green text-on-deep-green px-md py-md flex items-center justify-between gap-sm sticky top-0 z-30">
+      <div class="flex items-center gap-sm">
+        <div class="w-9 h-9 rounded-md bg-soft-mint text-on-soft-mint flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+        </div>
+        <div><span class="font-display text-title-md text-on-deep-green block leading-tight">NATURA</span><span class="font-label text-label-md text-sage-green block">Kaveri Mahila Sangha</span></div>
+      </div>
+      <div class="flex items-center gap-xs">
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-soft-mint text-on-soft-mint font-label text-label-md"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span>Synced</span></span>
+        <button type="button" aria-label="3 notifications" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-md text-on-deep-green hover:bg-primary"><i data-lucide="bell" class="w-5 h-5 stroke-[1.5]"></i><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-terracotta"></span></button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-md py-lg pb-24 space-y-lg">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile text-on-surface">Savings Ledger</h1>
+          <p class="font-body text-body-md text-on-surface-muted">Dec 2026 · Demo data</p>
+        </div>
+      </div>
+
+      <!-- Total Savings Hero Card -->
+      <article class="bg-deep-green text-on-deep-green rounded-lg p-lg space-y-xs">
+        <span class="font-label text-label-md text-sage-green">Total Group Savings</span>
+        <p class="font-metric text-display-lg-mobile text-on-deep-green tabular-nums">₹4,82,500</p>
+        <p class="font-body text-body-md text-soft-mint">+₹36,000 collected this month</p>
+      </article>
+
+      <!-- Quick Add Savings Card -->
+      <section class="bg-surface-card border border-outline rounded-lg p-md space-y-md">
+        <h2 class="font-title text-title-md text-on-surface">Record Deposit</h2>
+        <form class="space-y-sm">
+          <div>
+            <label for="ms-member" class="font-label text-label-md text-on-surface-muted block mb-xs">Member</label>
+            <select id="ms-member" class="w-full min-h-[44px] rounded-md border border-outline bg-surface text-body-md"><option>Lakshmi Devi (SHG-014)</option><option>Kavitha Gowda (SHG-008)</option></select>
+          </div>
+          <div class="grid grid-cols-2 gap-sm">
+            <div>
+              <label for="ms-amt" class="font-label text-label-md text-on-surface-muted block mb-xs">Amount (₹)</label>
+              <input id="ms-amt" type="number" value="1500" class="w-full min-h-[44px] rounded-md border border-outline bg-surface text-body-md tabular-nums">
+            </div>
+            <div>
+              <label for="ms-date" class="font-label text-label-md text-on-surface-muted block mb-xs">Date</label>
+              <input id="ms-date" type="date" value="2026-12-04" class="w-full min-h-[44px] rounded-md border border-outline bg-surface text-body-md">
+            </div>
+          </div>
+          <button type="submit" class="w-full min-h-[44px] rounded-md bg-primary text-on-primary font-label text-label-lg">Save Deposit</button>
+        </form>
+      </section>
+
+      <!-- Savings History Card List -->
+      <section class="space-y-sm">
+        <h2 class="font-title text-title-md text-on-surface">Recent Deposits</h2>
+        <article class="bg-surface-card border border-outline rounded-lg p-md flex items-center justify-between gap-sm">
+          <div><p class="font-label text-label-lg text-on-surface">Lakshmi Devi</p><p class="font-body text-label-md text-on-surface-muted">02 Dec 2026 · Monthly Savings</p></div>
+          <span class="font-title text-title-md text-primary tabular-nums">+₹1,500</span>
+        </article>
+        <article class="bg-surface-card border border-outline rounded-lg p-md flex items-center justify-between gap-sm">
+          <div><p class="font-label text-label-lg text-on-surface">Kavitha Gowda</p><p class="font-body text-label-md text-on-surface-muted">02 Dec 2026 · Monthly Savings</p></div>
+          <span class="font-title text-title-md text-primary tabular-nums">+₹1,500</span>
+        </article>
+        <article class="bg-surface-card border border-outline rounded-lg p-md flex items-center justify-between gap-sm">
+          <div><p class="font-label text-label-lg text-on-surface">Meenakshi R.</p><p class="font-body text-label-md text-on-surface-muted">01 Dec 2026 · Monthly Savings</p></div>
+          <span class="font-title text-title-md text-primary tabular-nums">+₹1,500</span>
+        </article>
+      </section>
+    </main>
+
+    <nav aria-label="Bottom navigation" class="fixed bottom-0 inset-x-0 max-w-[390px] mx-auto bg-surface-card border-t border-outline px-xs py-xs z-40 grid grid-cols-5">
+      <a href="#home" class="flex flex-col items-center justify-center min-h-[48px] rounded-md text-on-surface-muted"><i data-lucide="home" class="w-5 h-5 stroke-[1.5]"></i><span class="font-label text-label-md">Home</span></a>
+      <a href="#members" class="flex flex-col items-center justify-center min-h-[48px] rounded-md text-on-surface-muted"><i data-lucide="users" class="w-5 h-5 stroke-[1.5]"></i><span class="font-label text-label-md">Members</span></a>
+      <a href="#savings" aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] rounded-md bg-soft-mint text-on-soft-mint"><i data-lucide="piggy-bank" class="w-5 h-5 stroke-[1.75]"></i><span class="font-label text-label-md">Savings</span></a>
+      <a href="#loans" class="flex flex-col items-center justify-center min-h-[48px] rounded-md text-on-surface-muted"><i data-lucide="hand-coins" class="w-5 h-5 stroke-[1.5]"></i><span class="font-label text-label-md">Loans</span></a>
+      <a href="#more" class="flex flex-col items-center justify-center min-h-[48px] rounded-md text-on-surface-muted"><i data-lucide="menu" class="w-5 h-5 stroke-[1.5]"></i><span class="font-label text-label-md">More</span></a>
+    </nav>
+  </div>
+
+
+</body></html>
